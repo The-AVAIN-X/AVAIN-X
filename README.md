@@ -1,5 +1,6 @@
 # AVAIN-X Research Standard
 
+
 **Version 1.0 · December 2026**
 
 This standard sets out how AVAIN-X will conduct research, classify evidence, handle vulnerabilities, and stay accountable. It describes commitments; it is not a record of completed studies.
