@@ -4,8 +4,6 @@
 
 This standard sets out how AVAIN-X will conduct research, classify evidence, handle vulnerabilities, and stay accountable. It describes commitments; it is not a record of completed studies.
 
-Back to the Manifesto.
-
 ## 1. Research Methodology
 
 We study one question at a time: the decision a security leader faces, the evidence, the control a team can verify, and the sources and limits.
