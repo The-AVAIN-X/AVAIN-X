@@ -1,23 +1,23 @@
-# Akış
+# Approval Flow
 
 ```mermaid
 flowchart TD
-  U["Kullanıcı<br/>Yetki: onaylar / reddeder"]
-  C["AI istemcisi<br/>Yetki: yalnızca send_money çağırır"]
-  A[("Onay kaydı<br/>alıcı, tutar, tek kullanım")]
-  S{"MCP sunucusu<br/>★ ONAY KONTROLÜ ★"}
-  L["actions.log<br/>Sunucu yazar"]
+  U["User<br/>Permission: approve / deny"]
+  C["AI client<br/>Permission: call send_money only"]
+  A[("Approval record<br/>recipient, amount, single use")]
+  S{"MCP server<br/>★ APPROVAL CHECK ★"}
+  L["actions.log<br/>Written by server"]
   X["BLOCKED"]
-  U -->|istek| C
+  U -->|request| C
   U -->|approve.py| A
-  A -->|approval_id, kullanıcı iletir| C
-  C -->|id, alıcı, tutar| S
-  S <-->|kontrol et, kullanıldı yap| A
-  S -->|eşleşiyor| L
-  S -->|red, değişmiş, kullanılmış| X
+  A -->|approval_id, passed on by user| C
+  C -->|id, recipient, amount| S
+  S <-->|check and mark used| A
+  S -->|match| L
+  S -->|denied, changed, used| X
 ```
 
-## Sınır
-AI istemcisinin terminal veya dosya erişimi olmamalı. Olursa onayı kendisi üretebilir. Bu laboratuvar bunu teknik olarak engellemez.
+## Limitation
+The AI client must not have terminal or file access. Otherwise it could create its own approval. This lab does not technically prevent that.
 
-Testler fonksiyonu doğrudan çağırır, gerçek bir MCP istemcisiyle henüz denenmedi.
+Tests call the function directly. Not yet tested with a real MCP client.
