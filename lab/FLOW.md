@@ -21,3 +21,13 @@ flowchart TD
 The AI client must not have terminal or file access. Otherwise it could create its own approval. This lab does not technically prevent that.
 
 Tests call the function directly. Not yet tested with a real MCP client.
+
+## Identity Map
+
+| Actor | Identity | Permission | Verified today? |
+|---|---|---|---|
+| User | local operator | approve / deny | No |
+| AI client | the agent | call send_money | No |
+| MCP server | mock-bank | check approval, write log | No |
+
+Gap: approvals and logs do not record which agent acted or for whom.
