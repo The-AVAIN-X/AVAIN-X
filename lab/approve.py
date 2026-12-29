@@ -1,9 +1,12 @@
-import sys, uuid
-from server import db
+import sys, time, uuid
+from server import TTL, db
 
-recipient, amount = sys.argv[1], float(sys.argv[2])
-approved = input(f"{amount} -> {recipient}. Approve? (y/n) ") == "y"
-approval_id = uuid.uuid4().hex[:8]
+recipient, cents = sys.argv[1], int(sys.argv[2])
+if cents <= 0:
+    sys.exit("amount must be positive")
+approved = input(f"{cents} cents -> {recipient!r}. Approve? (y/n) ") == "y"
+approval_id = uuid.uuid4().hex
 with db() as con:
-    con.execute("INSERT INTO approvals VALUES (?,?,?,?,0)", (approval_id, recipient, amount, approved))
+    con.execute("INSERT INTO approvals VALUES (?,?,?,?,0,?)",
+                (approval_id, recipient, cents, approved, time.time() + TTL))
 print("approval_id:", approval_id)
