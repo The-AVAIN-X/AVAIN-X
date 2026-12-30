@@ -49,6 +49,8 @@ These pillars define our scope. Inclusion does not mean that an area has been te
 - **AppSec:** criteria for assessing agent security.
 - **Product Security:** what a flaw means for the product.
 - **CISOs:** evidence for deployment decisions.
+- **CTOs:** risks to weigh before giving agents access to real systems.
+- **Security investors:** documented evidence on how agent controls hold or fail.
 
 ## Our rules
 
